@@ -1,4 +1,4 @@
-export const SERVER_URL = "http://localhost:8080";
+export const SERVER_URL: string = import.meta.env.WXT_SERVER_URL;
 
 type SettingsResponse = {
     code: number;
