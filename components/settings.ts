@@ -21,14 +21,21 @@ export function mount_notification_settings(ctx: ContentScriptContext): void {
         border-radius: 8px;
         background: var(--vkui--color_background_secondary, Canvas);
     `;
+    const summary_label = "Уведомления без обработки ИИ";
     const summary = document.createElement("summary");
-    summary.textContent = "Важные уведомления";
+    summary.textContent = summary_label;
     summary.style.cssText = "padding: 10px 12px; cursor: pointer;";
 
+    const description = document.createElement("p");
+    description.id = "smart-catch-up-notification-settings-description";
+    description.textContent = "Уведомления выбранных типов будут отображаться в обычном виде, без обработки ИИ.";
+    description.style.cssText = "margin: 0; padding: 0 12px 8px; font-size: 13px;";
+
     const choices = document.createElement("fieldset");
-    choices.setAttribute("aria-label", "Категории важных уведомлений");
+    choices.setAttribute("aria-label", "Типы уведомлений без обработки ИИ");
+    choices.setAttribute("aria-describedby", description.id);
     choices.style.cssText = "border: 0; margin: 0; padding: 0 12px 8px; max-height: 260px; overflow-y: auto;";
-    dropdown.append(summary, choices);
+    dropdown.append(summary, description, choices);
 
     const status = document.createElement("div");
     status.setAttribute("role", "status");
@@ -45,7 +52,7 @@ export function mount_notification_settings(ctx: ContentScriptContext): void {
             input.checked = selected_ids.has(id);
             if (input.checked) count++;
         }
-        summary.textContent = count ? `Важные уведомления (${count})` : "Важные уведомления";
+        summary.textContent = count ? `${summary_label} (${count})` : summary_label;
     }
 
     async function load_setting(): Promise<void> {
